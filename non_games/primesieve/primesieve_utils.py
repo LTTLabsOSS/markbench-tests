@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 logger = logging.getLogger(__name__)
 
-PRIMESIEVE_VERSION = "12.15"
+PRIMESIEVE_VERSION = "12.18"
 
 SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 
