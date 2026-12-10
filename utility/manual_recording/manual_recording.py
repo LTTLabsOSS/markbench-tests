@@ -1,10 +1,15 @@
 """Wait for MarkBench to stop a manual recording."""
 
-import json
+import sys
 import time
 from pathlib import Path
 
 HARNESS_DIR = Path(__file__).resolve().parent
+sys.path.insert(1, str(HARNESS_DIR.parent.parent))
+
+from harness_utils.platform import is_linux
+from harness_utils.report import seconds_to_milliseconds, write_report_json
+
 RUN_DIR = HARNESS_DIR / "run"
 STOP_FILE = RUN_DIR / "stop"
 
@@ -19,10 +24,23 @@ def claim_stop_file() -> None:
 
 
 def main() -> None:
-    start_time = round(time.time() * 1000)
-    claim_stop_file()
-    report = {"start_time": start_time, "end_time": round(time.time() * 1000)}
-    (RUN_DIR / "report.json").write_text(json.dumps(report), encoding="utf-8")
+    linux = is_linux()
+    if linux:
+        from harness_utils.input import mangohud_log_toggle
+
+        mangohud_log_toggle()
+
+    try:
+        start_time = seconds_to_milliseconds(time.time())
+        claim_stop_file()
+        end_time = seconds_to_milliseconds(time.time())
+    finally:
+        if linux:
+            mangohud_log_toggle()
+
+    write_report_json(
+        RUN_DIR, "report.json", {"start_time": start_time, "end_time": end_time}
+    )
 
 
 if __name__ == "__main__":
