@@ -4,12 +4,13 @@ import sys
 import time
 from pathlib import Path
 
-HARNESS_DIR = Path(__file__).resolve().parent
-sys.path.insert(1, str(HARNESS_DIR.parent.parent))
+PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
+sys.path.insert(1, PARENT_DIRECTORY)
 
 from harness_utils.platform import is_linux
 from harness_utils.report import seconds_to_milliseconds, write_report_json
 
+HARNESS_DIR = Path(__file__).resolve().parent
 RUN_DIR = HARNESS_DIR / "run"
 STOP_FILE = RUN_DIR / "stop"
 
