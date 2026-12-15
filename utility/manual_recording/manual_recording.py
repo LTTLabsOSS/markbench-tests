@@ -12,16 +12,6 @@ from harness_utils.report import seconds_to_milliseconds, write_report_json
 
 HARNESS_DIR = Path(__file__).resolve().parent
 RUN_DIR = HARNESS_DIR / "run"
-STOP_FILE = RUN_DIR / "stop"
-
-
-def claim_stop_file() -> None:
-    while True:
-        try:
-            STOP_FILE.unlink()
-            return
-        except FileNotFoundError:
-            time.sleep(0.2)
 
 
 def main() -> None:
@@ -33,7 +23,7 @@ def main() -> None:
 
     try:
         start_time = seconds_to_milliseconds(time.time())
-        claim_stop_file()
+        sys.stdin.readline()
         end_time = seconds_to_milliseconds(time.time())
     finally:
         if linux:
