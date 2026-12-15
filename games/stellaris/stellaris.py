@@ -1,7 +1,6 @@
 """Stellaris test script"""
 
 import logging
-import os
 import sys
 import time
 from pathlib import Path
@@ -30,7 +29,7 @@ from harness_utils.report import (
     seconds_to_milliseconds,
     write_report_json,
 )
-from harness_utils.steam import get_app_install_location
+from harness_utils.steam import exec_game_executable
 
 logger = logging.getLogger(__name__)
 
@@ -39,18 +38,11 @@ PROCESS_NAME = "stellaris.exe"
 STEAM_GAME_ID = 281990
 
 
-def start_game():
-    """Starts the game process"""
-    cmd_string = f'start /D "{get_app_install_location(STEAM_GAME_ID)}" {PROCESS_NAME}'
-    logger.info(cmd_string)
-    return os.system(cmd_string)
-
-
 def run_benchmark():
     """Starts the benchmark"""
     copy_benchmarkfiles()
     copy_benchmarksave()
-    start_game()
+    exec_game_executable(STEAM_GAME_ID, PROCESS_NAME)
     setup_start_time = int(time.time())
     time.sleep(5)
 

@@ -2,7 +2,6 @@
 
 import logging
 import re
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -19,14 +18,13 @@ from harness_utils.input import click, move_mouse, press, scroll
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, roaming_appdata
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
     seconds_to_milliseconds,
     write_report_json,
 )
-from harness_utils.steam import exec_proton_game, get_app_install_location, get_build_id
+from harness_utils.steam import exec_game_executable, get_build_id
 
 logger = logging.getLogger(__name__)
 
@@ -57,16 +55,6 @@ def read_current_resolution() -> tuple[int, int]:
     return (height_value, width_value)
 
 
-def start_game():
-    """Starts the game process"""
-    if is_linux():
-        return exec_proton_game(STEAM_GAME_ID, PROCESS_NAME)
-    game_path = get_app_install_location(STEAM_GAME_ID)
-    process_path = Path(game_path) / PROCESS_NAME
-    logger.info("Starting game: %s", process_path)
-    return subprocess.Popen([process_path, "--launcher-skip"], cwd=game_path)
-
-
 def skip_logo_screens() -> None:
     """Simulate input to skip logo screens"""
     logger.info("Skipping logo screens")
@@ -77,7 +65,9 @@ def skip_logo_screens() -> None:
 
 def run_benchmark():
     """Starts the benchmark"""
-    start_game()
+    exec_game_executable(
+        STEAM_GAME_ID, PROCESS_NAME, windows_params=("--launcher-skip",)
+    )
     setup_start_time = int(time.time())
     time.sleep(5)
 
