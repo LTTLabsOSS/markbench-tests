@@ -18,7 +18,7 @@ from harness_utils.input import click, move_mouse, press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, local_appdata
-from harness_utils.platform import is_linux, is_windows
+from harness_utils.platform import is_windows
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -172,8 +172,7 @@ def run_benchmark():
     elapsed_test_time = round((test_end_time - test_start_time), 2)
     logger.info("Benchmark took %.2f seconds", elapsed_test_time)
 
-    if is_linux():
-        move_mouse(0, 0)
+    move_mouse(0, 0)
 
     terminate_game_processes()
     return test_start_time, test_end_time

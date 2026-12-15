@@ -18,7 +18,6 @@ from harness_utils.input import click, press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, user_documents
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -70,8 +69,7 @@ def run_benchmark():
 
     time.sleep(1)
 
-    if not is_linux():
-        click(0, 0)
+    click(0, 0)
 
     logger.info("Game started. Entering main menu")
     time.sleep(4)
