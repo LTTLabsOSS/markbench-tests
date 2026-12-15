@@ -17,11 +17,9 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.controllers import LTTGamePad360
-from harness_utils.input import move_mouse
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -77,15 +75,11 @@ def run_benchmark():
         logger.info("Did not find the welcome screen. Did the game launch correctly?")
         sys.exit(1)
     time.sleep(5)
-    if not is_linux():
-        gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
 
-    benchmark_result = find_word(word="benchmark", timeout=30, interval=1)
-    if benchmark_result is None:
+    if find_word(word="benchmark", timeout=30, interval=1) is None:
         logger.info("did not find main menu")
         sys.exit(1)
-    if is_linux():
-        move_mouse(benchmark_result["x"], benchmark_result["y"])
     time.sleep(1)
     gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN)
     time.sleep(0.5)
