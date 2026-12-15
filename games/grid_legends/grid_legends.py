@@ -69,8 +69,6 @@ def run_benchmark():
 
     time.sleep(1)
 
-    click(0, 0)
-
     logger.info("Game started. Entering main menu")
     time.sleep(4)
     press("enter")
