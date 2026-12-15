@@ -65,9 +65,7 @@ def skip_logo_screens() -> None:
 
 def run_benchmark():
     """Starts the benchmark"""
-    exec_game_executable(
-        STEAM_GAME_ID, PROCESS_NAME, windows_params=("--launcher-skip",)
-    )
+    exec_game_executable(STEAM_GAME_ID, PROCESS_NAME)
     setup_start_time = int(time.time())
     time.sleep(5)
 

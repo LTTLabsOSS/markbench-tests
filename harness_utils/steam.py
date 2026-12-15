@@ -248,18 +248,13 @@ def exec_steam_game(game_id: int, steam_path=None, game_params=None) -> Popen:
     return Popen(command)
 
 
-def exec_game_executable(
-    game_id: int,
-    executable: str,
-    *,
-    windows_params: tuple[str, ...] = (),
-) -> Popen:
+def exec_game_executable(game_id: int, executable: str) -> Popen:
     """Launch a game directly on Windows or through Proton Hotfix on Linux."""
     game_directory = get_app_install_location(game_id)
     game_exe = game_directory / executable
     logger.info("Starting game: %s", game_exe)
     if is_windows():
-        return Popen([game_exe, *windows_params], cwd=game_directory)
+        return Popen([game_exe], cwd=game_directory)
 
     proton = get_steamapps_common_path() / "Proton Hotfix" / "proton"
     env = os.environ.copy()
