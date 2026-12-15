@@ -21,7 +21,7 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
-from harness_utils.controllers import LTTGamePadDS4, vg
+from harness_utils.controllers import LTTGamePadDS4
 from harness_utils.epic_games import find_eg_game_version
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
@@ -71,7 +71,7 @@ def camera_cycle(max_attempts=10):
             return True  # Stop checking
 
         # If not found, press the button once
-        gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_TRIANGLE)
+        gamepad.press(gamepad.TRIANGLE)
 
         # Short delay before rechecking
         time.sleep(0.5)
@@ -98,7 +98,7 @@ def run_benchmark():
 
     # Looking for Syncing Failed message
     if find_word(word="failed", timeout=5, interval=1):
-        gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+        gamepad.press(gamepad.CROSS)
 
     time.sleep(2)
     # Looking for press start
@@ -106,11 +106,11 @@ def run_benchmark():
         logger.error("Game didn't start in time. Check settings and try again.")
         sys.exit(1)
 
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
 
     # Looking for news menu close button
     if find_word(word="close", timeout=5, interval=1):
-        gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CIRCLE)
+        gamepad.press(gamepad.CIRCLE)
 
     time.sleep(3)
 
@@ -119,18 +119,14 @@ def run_benchmark():
         logger.error("Main menu didn't show up. Check settings and try again.")
         sys.exit(1)
 
-    gamepad.dpad_press(direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_WEST)
+    gamepad.dpad_press(gamepad.DPAD_LEFT)
     time.sleep(0.5)
-    gamepad.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, n=15, pause=0.8
-    )
+    gamepad.dpad_press_n_times(gamepad.DPAD_DOWN, n=15, pause=0.8)
 
     # Navigating to the profile:
-    gamepad.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTH, n=2, pause=0.8
-    )
+    gamepad.dpad_press_n_times(gamepad.DPAD_UP, n=2, pause=0.8)
     time.sleep(0.5)
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
     time.sleep(1)
 
     # Entering the match history screen and starting the replay:
@@ -140,14 +136,14 @@ def run_benchmark():
         )
         sys.exit(1)
 
-    gamepad.dpad_press(direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH)
+    gamepad.dpad_press(gamepad.DPAD_DOWN)
     time.sleep(0.5)
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
     time.sleep(1)
 
     if find_word(word="recent", timeout=10, interval=1):
         logger.info("In Match History menu, navigating to Saved Replays.")
-        gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT)
+        gamepad.press(gamepad.R1)
         time.sleep(1)
 
     if find_word(word="watch", timeout=60, interval=0.5) is None:
@@ -156,7 +152,7 @@ def run_benchmark():
         )
         sys.exit(1)
 
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
 
     setup_end_time = int(time.time())
     elapsed_setup_time = round(setup_end_time - setup_start_time, 2)
@@ -167,13 +163,13 @@ def run_benchmark():
         logger.error("Game didn't load map. Check settings and try again.")
         sys.exit(1)
 
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
     time.sleep(0.8)
-    gamepad.dpad_press(direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_WEST)
+    gamepad.dpad_press(gamepad.DPAD_LEFT)
     time.sleep(0.8)
     camera_cycle()
     time.sleep(0.5)
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
     logger.info("Benchmark started. Waiting for completion.")
     time.sleep(4)
     test_start_time = int(time.time())
@@ -191,22 +187,18 @@ def run_benchmark():
     elapsed_test_time = round((test_end_time - test_start_time), 2)
     logger.info("Benchmark took %f seconds", elapsed_test_time)
 
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_OPTIONS)
+    gamepad.press(gamepad.OPTIONS)
 
     if find_word(word="paused", timeout=10, interval=1) is None:
         logger.info("Couldn't find the settings option. Did the pause menu open?")
         sys.exit(1)
 
     time.sleep(0.5)
-    gamepad.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTH, n=5, pause=0.8
-    )
+    gamepad.dpad_press_n_times(gamepad.DPAD_UP, n=5, pause=0.8)
     time.sleep(0.5)
-    gamepad.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, n=3, pause=0.8
-    )
+    gamepad.dpad_press_n_times(gamepad.DPAD_DOWN, n=3, pause=0.8)
     time.sleep(0.5)
-    gamepad.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    gamepad.press(gamepad.CROSS)
     time.sleep(0.4)
 
     if find_word(word="gameplay", timeout=10, interval=1) is None:
@@ -215,9 +207,7 @@ def run_benchmark():
 
     time.sleep(1)
     logger.info("Navigating to the Video tab.")
-    gamepad.press_n_times(
-        button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT, n=6, pause=0.8
-    )
+    gamepad.press_n_times(gamepad.R1, n=6, pause=0.8)
     time.sleep(1)
 
     if find_word(word="window", timeout=10, interval=1) is None:
