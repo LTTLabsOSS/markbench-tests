@@ -6,8 +6,6 @@ import sys
 import time
 from pathlib import Path
 
-import vgamepad as vg
-
 PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.insert(1, PARENT_DIRECTORY)
 
@@ -16,7 +14,6 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
-from harness_utils.controllers import LTTGamePad360
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories
@@ -33,20 +30,15 @@ logger = logging.getLogger(__name__)
 SCRIPT_DIRECTORY, LOG_DIRECTORY, ARTIFACTS_DIRECTORY = harness_directories(__file__)
 PROCESS_NAME = "b1-Win64-Shipping.exe"
 STEAM_GAME_ID = 3132990
-CONFIG_LOCATION = (
-    game_install_path(STEAM_GAME_ID) / "b1" / "Saved" / "Config" / "Windows"
-)
-CONFIG_FILENAME = "GameUserSettings.ini"
 
 
-def read_current_resolution():
+def read_current_resolution(settings_path: Path):
     """Reads resolutions settings from local game file"""
     height_pattern = re.compile(r"LastUserConfirmedResolutionSizeY=(\d+)")
     width_pattern = re.compile(r"LastUserConfirmedResolutionSizeX=(\d+)")
-    cfg = CONFIG_LOCATION / CONFIG_FILENAME
     height_value: int = 0
     width_value: int = 0
-    with open(cfg, encoding="utf-8") as file:
+    with open(settings_path, encoding="utf-8") as file:
         lines = file.readlines()
         for line in lines:
             height_match = height_pattern.search(line)
@@ -64,8 +56,12 @@ def start_game():
     logger.info("Launching Game from Steam")
 
 
-def run_benchmark():
+def run_benchmark(settings_path: Path):
     """Starts the benchmark"""
+    import vgamepad as vg
+
+    from harness_utils.controllers import LTTGamePad360
+
     start_game()
     gamepad = LTTGamePad360()
     setup_start_time = int(time.time())
@@ -187,7 +183,7 @@ def run_benchmark():
     test_end_time = int(time.time()) - 1
     time.sleep(5)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "results.png")
-    copy_artifact(CONFIG_LOCATION / CONFIG_FILENAME, ARTIFACTS_DIRECTORY)
+    copy_artifact(settings_path, ARTIFACTS_DIRECTORY)
     time.sleep(0.5)
 
     # End the run
@@ -202,8 +198,16 @@ def run_benchmark():
 
 def main():
     """entry point"""
-    start_time, endtime = run_benchmark()
-    height, width = read_current_resolution()
+    settings_path = (
+        game_install_path(STEAM_GAME_ID)
+        / "b1"
+        / "Saved"
+        / "Config"
+        / "Windows"
+        / "GameUserSettings.ini"
+    )
+    start_time, endtime = run_benchmark(settings_path)
+    height, width = read_current_resolution(settings_path)
     report = {
         "resolution": format_resolution(width, height),
         "start_time": seconds_to_milliseconds(start_time),
