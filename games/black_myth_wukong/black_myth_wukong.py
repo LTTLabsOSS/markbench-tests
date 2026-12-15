@@ -17,7 +17,7 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.controllers import LTTGamePad360
-from harness_utils.input import mangohud_log_toggle, move_mouse
+from harness_utils.input import move_mouse
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories
@@ -77,9 +77,7 @@ def run_benchmark():
         logger.info("Did not find the welcome screen. Did the game launch correctly?")
         sys.exit(1)
     time.sleep(5)
-    if is_linux():
-        mangohud_log_toggle()
-    else:
+    if not is_linux():
         gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
 
     benchmark_result = find_word(word="benchmark", timeout=30, interval=1)
@@ -194,8 +192,6 @@ def run_benchmark():
 
     test_end_time = int(time.time()) - 1
     time.sleep(5)
-    if is_linux():
-        mangohud_log_toggle()
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "results.png")
     copy_artifact(CONFIG_LOCATION / CONFIG_FILENAME, ARTIFACTS_DIRECTORY)
     time.sleep(0.5)

@@ -14,11 +14,10 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.file_cleanup import remove_files
-from harness_utils.input import mangohud_log_toggle, press
+from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.registry import RegistryEntry, read_registry_key, read_registry_value
 from harness_utils.report import (
@@ -89,9 +88,6 @@ def run_benchmark() -> tuple[int, int]:
     if find_word(word="quit", timeout=30, interval=1) is None:
         logger.info("Could not find the main menu. Did the game load?")
         sys.exit(1)
-
-    if is_linux():
-        mangohud_log_toggle()
 
     press("down*2, enter")
 

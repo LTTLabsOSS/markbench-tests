@@ -14,7 +14,7 @@ from harness_utils.artifacts import (
     capture_and_save_screenshot,
     create_artifacts_manifest,
 )
-from harness_utils.input import click, mangohud_log_toggle, move_mouse, press
+from harness_utils.input import click, move_mouse, press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, local_appdata
@@ -85,9 +85,6 @@ def run_benchmark():
         sys.exit(1)
 
     click(0, 0)
-
-    if is_linux():
-        mangohud_log_toggle()
 
     logger.info("At main menu. Pressing x for options.")
     press("x")
@@ -176,7 +173,6 @@ def run_benchmark():
     logger.info("Benchmark took %.2f seconds", elapsed_test_time)
 
     if is_linux():
-        mangohud_log_toggle()
         move_mouse(0, 0)
 
     terminate_game_processes()

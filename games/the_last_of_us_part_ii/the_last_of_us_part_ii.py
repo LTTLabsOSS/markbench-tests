@@ -13,11 +13,10 @@ from harness_utils.artifacts import (
     capture_and_save_screenshot,
     create_artifacts_manifest,
 )
-from harness_utils.input import mangohud_log_toggle, press
+from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, network_drive_path, user_documents
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.registry import read_registry_value
 from harness_utils.report import (
@@ -113,10 +112,6 @@ def run_benchmark(local_savegame_path) -> tuple:
     if find_word("story", timeout=30, interval=1) is None:
         logger.error("Couldn't find main menu : 'story'")
         sys.exit(1)
-    if is_linux():
-        time.sleep(1)
-        mangohud_log_toggle()
-        time.sleep(1)
     press("down*2")
 
     # navigate settings

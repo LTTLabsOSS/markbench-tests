@@ -14,7 +14,7 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
-from harness_utils.input import mangohud_log_toggle, press
+from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.paths import harness_directories, user_documents
 from harness_utils.process import terminate_process
@@ -47,10 +47,6 @@ def run_benchmark():
     options_present = find_word("options", interval=1, timeout=60)
     if options_present is None:
         raise ValueError("game did not load within time")
-
-    time.sleep(1)
-    mangohud_log_toggle()
-    time.sleep(1)
 
     logger.info("Saw the options! we are good to go!")
     press("down*2, enter", pause=1)
