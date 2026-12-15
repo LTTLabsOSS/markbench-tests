@@ -15,11 +15,10 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.file_cleanup import remove_files
-from harness_utils.input import hold, mangohud_log_toggle, press
+from harness_utils.input import hold, press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories, local_appdata
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -133,10 +132,6 @@ def run_benchmark() -> tuple[int, int]:
             logger.info("Could not find prompt to open menu!")
             sys.exit(1)
 
-    if is_linux():
-        time.sleep(1)
-        mangohud_log_toggle()
-        time.sleep(1)
     # Navigate to display menu
     press("escape, enter, q*2", pause=1)
 

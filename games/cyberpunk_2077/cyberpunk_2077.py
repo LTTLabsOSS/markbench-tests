@@ -14,11 +14,10 @@ from harness_utils.artifacts import (
     capture_and_save_screenshot,
     create_artifacts_manifest,
 )
-from harness_utils.input import mangohud_log_toggle, press
+from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import harness_directories
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import seconds_to_milliseconds, write_report_json
 from harness_utils.steam import exec_steam_game, get_build_id
@@ -177,9 +176,6 @@ def run_benchmark():
         logger.info("Did not see settings menu option.")
         sys.exit(1)
 
-    if is_linux():
-        mangohud_log_toggle()
-
     navigate_settings()
 
     # Start the benchmark!
@@ -208,8 +204,6 @@ def run_benchmark():
     elapsed_test_time = round((test_end_time - test_start_time), 2)
     logger.info("Benchmark took %f seconds", elapsed_test_time)
     time.sleep(3)
-    if is_linux():
-        mangohud_log_toggle()
     terminate_process(PROCESS_NAME)
     return test_start_time, test_end_time
 

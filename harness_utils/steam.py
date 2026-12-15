@@ -248,15 +248,15 @@ def exec_steam_game(game_id: int, steam_path=None, game_params=None) -> Popen:
     return Popen(command)
 
 
-def exec_proton_game(game_id: int, executable: str) -> Popen:
-    """Launch a game executable on Linux using Steam-installed Proton Hotfix.
-
-    The executable is relative to the game's install directory. Required Steam
-    identity and compatibility paths override the inherited environment.
-    Steam launch options are not applied.
-    """
+def exec_game_executable(game_id: int, executable: str) -> Popen:
+    """Launch a game directly on Windows or through Proton Hotfix on Linux."""
     game_directory = get_app_install_location(game_id)
-    proton_script = get_steamapps_common_path() / "Proton Hotfix" / "proton"
+    game_exe = game_directory / executable
+    logger.info("Starting game: %s", game_exe)
+    if is_windows():
+        return Popen([game_exe], cwd=game_directory)
+
+    proton = get_steamapps_common_path() / "Proton Hotfix" / "proton"
     env = os.environ.copy()
     env.update(
         STEAM_COMPAT_CLIENT_INSTALL_PATH=str(get_steam_folder_path()),
@@ -264,9 +264,7 @@ def exec_proton_game(game_id: int, executable: str) -> Popen:
         SteamAppId=str(game_id),
         SteamGameId=str(game_id),
     )
-    command = [proton_script, "run", game_directory / executable]
-    logger.debug("Launching Proton game command: %s", ", ".join(map(str, command)))
-    return Popen(command, cwd=game_directory, env=env)
+    return Popen([proton, "run", game_exe], cwd=game_directory, env=env)
 
 
 def get_build_id(game_id: int) -> str | None:

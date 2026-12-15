@@ -20,9 +20,7 @@ LOG_DIRECTORY = SCRIPT_DIRECTORY / "run"
 STEAM_GAME_ID = 507490
 CONFIG_FILENAME = "settings.ini"
 CONFIG_PATH = (
-    user_documents(STEAM_GAME_ID)
-    / ("my games" if sys.platform == "linux" else "My Games")
-    / "Ashes of the Singularity - Escalation"
+    user_documents(STEAM_GAME_ID) / "my games" / "Ashes of the Singularity - Escalation"
 )
 EXE_PATH = get_app_install_location(STEAM_GAME_ID)
 

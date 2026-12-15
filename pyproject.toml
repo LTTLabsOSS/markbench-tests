@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = "==3.11.*"
 dependencies = [
   "dxcam>=0.0.5; sys_platform == 'win32'",
+  "libevdev~=0.11; sys_platform == 'linux'",
   "mss>=10.1.0",
   "opencv-python-headless>=4.13.0.92",
   "psutil>=7.2.2",

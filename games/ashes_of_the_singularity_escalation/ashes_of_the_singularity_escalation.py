@@ -7,6 +7,9 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 from ashes_of_the_singularity_escalation_utils import (
+    CONFIG_FILENAME,
+    CONFIG_PATH,
+    STEAM_GAME_ID,
     delete_old_scores,
     find_score_in_log,
     read_current_resolution,
@@ -18,11 +21,9 @@ PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.insert(1, PARENT_DIRECTORY)
 
 from harness_utils.artifacts import copy_artifact, create_artifacts_manifest
-from harness_utils.input import mangohud_log_toggle
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
-from harness_utils.paths import harness_directories, user_documents
-from harness_utils.platform import is_linux
+from harness_utils.paths import harness_directories
 from harness_utils.report import (
     format_resolution,
     seconds_to_milliseconds,
@@ -35,13 +36,6 @@ logger = logging.getLogger(__name__)
 #####
 ### Globals
 #####
-STEAM_GAME_ID = 507490
-CONFIG_PATH = (
-    user_documents(STEAM_GAME_ID)
-    / ("my games" if sys.platform == "linux" else "My Games")
-    / "Ashes of the Singularity - Escalation"
-)
-CONFIG_FILENAME = "settings.ini"
 SCRIPT_DIRECTORY, LOG_DIRECTORY, ARTIFACTS_DIRECTORY = harness_directories(__file__)
 EXECUTABLE = "StardockLauncher.exe"
 CONFIG_DIR = SCRIPT_DIRECTORY / "config"
@@ -74,9 +68,6 @@ def run_benchmark():
     if not result:
         logger.info("Did not see the benchmark starting.")
         sys.exit(1)
-
-    if is_linux():
-        mangohud_log_toggle()
 
     # Start the benchmark!
     setup_end_time = time.time()

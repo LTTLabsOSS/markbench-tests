@@ -2,7 +2,6 @@
 
 import logging
 import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -27,7 +26,7 @@ from harness_utils.report import (
     seconds_to_milliseconds,
     write_report_json,
 )
-from harness_utils.steam import get_app_install_location, get_build_id
+from harness_utils.steam import exec_game_executable, get_build_id
 
 logger = logging.getLogger(__name__)
 
@@ -41,19 +40,10 @@ CONFIG_FILENAME = "GameUserSettings.ini"
 CFG = f"{CONFIG_LOCATION}\\{CONFIG_FILENAME}"
 
 
-def start_game():
-    """Starts the game process"""
-    game_path = get_app_install_location(STEAM_GAME_ID)
-    process_path = Path(game_path) / LAUNCHER_NAME
-    logger.info("Starting game: %s", process_path)
-    process = subprocess.Popen([process_path], cwd=game_path)
-    return process
-
-
 def run_benchmark():
     """Run Marvel Rivals benchmark"""
     setup_start_time = int(time.time())
-    start_game()
+    exec_game_executable(STEAM_GAME_ID, LAUNCHER_NAME)
 
     # Wait for the launcher, then click Launch.
     time.sleep(20)

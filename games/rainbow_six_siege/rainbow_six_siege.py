@@ -5,7 +5,6 @@ import sys
 import time
 from pathlib import Path
 
-import vgamepad as vg
 from rainbow_six_siege_utils import (
     find_latest_result_file,
     get_r6s_config_path,
@@ -63,7 +62,7 @@ def run_benchmark():
         sys.exit(1)
 
     # Navigating to the options
-    GAMEPAD.press(button=vg.DS4_BUTTONS.DS4_BUTTON_OPTIONS)
+    GAMEPAD.press(GAMEPAD.OPTIONS)
 
     if find_word(word="options", interval=0.5, timeout=100) is None:
         logger.info(
@@ -71,7 +70,7 @@ def run_benchmark():
         )
         sys.exit(1)
 
-    GAMEPAD.press(button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS)
+    GAMEPAD.press(GAMEPAD.CROSS)
 
     # Navigating to the display settings and screenshotting
     if find_word(word="general", interval=0.5, timeout=100) is None:
@@ -80,9 +79,7 @@ def run_benchmark():
         )
         sys.exit(1)
 
-    GAMEPAD.press_n_times(
-        button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT, n=3, pause=0.3
-    )
+    GAMEPAD.press_n_times(GAMEPAD.R1, n=3, pause=0.3)
 
     if find_word(word="monitor", interval=0.5, timeout=100) is None:
         logger.info(
@@ -93,14 +90,12 @@ def run_benchmark():
     time.sleep(1)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "display1.png")
     time.sleep(1)
-    GAMEPAD.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, n=12, pause=0.3
-    )
+    GAMEPAD.dpad_press_n_times(GAMEPAD.DPAD_DOWN, n=12, pause=0.3)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "display2.png")
     time.sleep(1)
 
     # Navigating to the graphics settings and screenshotting
-    GAMEPAD.press(button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT)
+    GAMEPAD.press(GAMEPAD.R1)
 
     if find_word(word="filtering", interval=0.5, timeout=100) is None:
         logger.info(
@@ -112,9 +107,7 @@ def run_benchmark():
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "graphics1.png")
     time.sleep(1)
 
-    GAMEPAD.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, n=17, pause=0.3
-    )
+    GAMEPAD.dpad_press_n_times(GAMEPAD.DPAD_DOWN, n=17, pause=0.3)
 
     if find_word(word="fps", interval=0.5, timeout=100) is None:
         logger.info(
@@ -126,9 +119,7 @@ def run_benchmark():
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "graphics2.png")
     time.sleep(1)
 
-    GAMEPAD.dpad_press_n_times(
-        direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, n=3, pause=0.3
-    )
+    GAMEPAD.dpad_press_n_times(GAMEPAD.DPAD_DOWN, n=3, pause=0.3)
 
     if find_word(word="sharpness", interval=0.5, timeout=100) is None:
         logger.info(
@@ -141,7 +132,7 @@ def run_benchmark():
     time.sleep(1)
 
     # Starting the benchmark
-    GAMEPAD.press(button=vg.DS4_BUTTONS.DS4_BUTTON_THUMB_RIGHT)
+    GAMEPAD.press(GAMEPAD.R3)
 
     elapsed_setup_time = int(time.time() - setup_start_time)
     logger.info("Setup took %f seconds", elapsed_setup_time)

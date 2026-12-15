@@ -15,11 +15,10 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.file_cleanup import remove_files
-from harness_utils.input import mangohud_log_toggle, press
+from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories, user_documents
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -194,9 +193,6 @@ def run_benchmark():
         logger.info("Did not see Edward's name. Did the game launch?")
         sys.exit(1)
 
-    if is_linux():
-        mangohud_log_toggle()
-
     navigate_settings()
 
     # Start the benchmark!
@@ -226,8 +222,6 @@ def run_benchmark():
     logger.info("Benchmark took %f seconds", elapsed_test_time)
     time.sleep(3)
     copy_artifact(CONFIG, ARTIFACTS_DIRECTORY)
-    if is_linux():
-        mangohud_log_toggle()
     terminate_process(PROCESS_NAME)
     return test_start_time, test_end_time
 

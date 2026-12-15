@@ -1,6 +1,11 @@
+import logging
 import time
 
-import vgamepad as vg
+try:
+    import vgamepad as vg
+except (ImportError, OSError):
+    logging.getLogger(__name__).exception("Failed to load vgamepad")
+    raise
 
 
 class LTTGamePad360(vg.VX360Gamepad):
@@ -12,7 +17,13 @@ class LTTGamePad360(vg.VX360Gamepad):
     implemented in our harnesses.
     """
 
-    def press(self, button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN, pause=0.1):
+    A = vg.XUSB_BUTTON.XUSB_GAMEPAD_A
+    B = vg.XUSB_BUTTON.XUSB_GAMEPAD_B
+    DPAD_DOWN = vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN
+    DPAD_UP = vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP
+    DPAD_LEFT = vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_LEFT
+
+    def press(self, button=DPAD_DOWN, pause=0.1):
         """
         Custom function to perform a single press of a specified gamepad button
 
@@ -62,9 +73,17 @@ class LTTGamePadDS4(vg.VDS4Gamepad):
     implemented in our harnesses.
     """
 
-    def press(
-        self, button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS, pause=0.1
-    ):
+    CROSS = vg.DS4_BUTTONS.DS4_BUTTON_CROSS
+    CIRCLE = vg.DS4_BUTTONS.DS4_BUTTON_CIRCLE
+    TRIANGLE = vg.DS4_BUTTONS.DS4_BUTTON_TRIANGLE
+    OPTIONS = vg.DS4_BUTTONS.DS4_BUTTON_OPTIONS
+    R1 = vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT
+    R3 = vg.DS4_BUTTONS.DS4_BUTTON_THUMB_RIGHT
+    DPAD_DOWN = vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH
+    DPAD_UP = vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTH
+    DPAD_LEFT = vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_WEST
+
+    def press(self, button=CROSS, pause=0.1):
         """
         Custom function to perform a single press of a specified gamepad digital button
 
@@ -101,9 +120,7 @@ class LTTGamePadDS4(vg.VDS4Gamepad):
             self.press(button)
             time.sleep(pause)
 
-    def dpad_press(
-        self, direction=vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH, pause=0.1
-    ):
+    def dpad_press(self, direction=DPAD_DOWN, pause=0.1):
         """
         Custom function to perform a single press of a specified gamepad button
 

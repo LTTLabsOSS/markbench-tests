@@ -6,8 +6,6 @@ import sys
 import time
 from pathlib import Path
 
-import vgamepad as vg
-
 PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.insert(1, PARENT_DIRECTORY)
 
@@ -17,11 +15,9 @@ from harness_utils.artifacts import (
     create_artifacts_manifest,
 )
 from harness_utils.controllers import LTTGamePad360
-from harness_utils.input import mangohud_log_toggle, move_mouse
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories
-from harness_utils.platform import is_linux
 from harness_utils.process import terminate_process
 from harness_utils.report import (
     format_resolution,
@@ -77,21 +73,15 @@ def run_benchmark():
         logger.info("Did not find the welcome screen. Did the game launch correctly?")
         sys.exit(1)
     time.sleep(5)
-    if is_linux():
-        mangohud_log_toggle()
-    else:
-        gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
 
-    benchmark_result = find_word(word="benchmark", timeout=30, interval=1)
-    if benchmark_result is None:
+    if find_word(word="benchmark", timeout=30, interval=1) is None:
         logger.info("did not find main menu")
         sys.exit(1)
-    if is_linux():
-        move_mouse(benchmark_result["x"], benchmark_result["y"])
     time.sleep(1)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN)
+    gamepad.press(gamepad.DPAD_DOWN)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     if find_word(word="loop", timeout=30, interval=1) is None:
@@ -99,8 +89,8 @@ def run_benchmark():
             "Did not find the benchmark settings menu. Did the game navigate to the settings correctly?"
         )
         sys.exit(1)
-    gamepad.press_n_times(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN, n=3, pause=0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press_n_times(gamepad.DPAD_DOWN, n=3, pause=0.5)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     if find_word(word="calibration", timeout=30, interval=1) is None:
@@ -110,8 +100,8 @@ def run_benchmark():
         sys.exit(1)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "display.png")
 
-    gamepad.press_n_times(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN, n=2, pause=0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press_n_times(gamepad.DPAD_DOWN, n=2, pause=0.5)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     # We do a little toggling here in order to get the settings to update correctly, because wukong has no true full screen option
@@ -120,24 +110,24 @@ def run_benchmark():
             "Did not find the keyword 'windowed'. Did the game select the display mode setting correctly?"
         )
         sys.exit(1)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN)
+    gamepad.press(gamepad.DPAD_DOWN)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_LEFT)
+    gamepad.press(gamepad.DPAD_LEFT)
     time.sleep(0.5)
-    gamepad.press_n_times(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A, n=3, pause=0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_LEFT)
+    gamepad.press_n_times(gamepad.A, n=3, pause=0.5)
+    gamepad.press(gamepad.DPAD_LEFT)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     # navigate to graphics menu
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_B)
+    gamepad.press(gamepad.B)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_DOWN)
+    gamepad.press(gamepad.DPAD_DOWN)
     time.sleep(0.5)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     if find_word(word="super", timeout=30, interval=1) is None:
@@ -147,7 +137,7 @@ def run_benchmark():
         sys.exit(1)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "graphics_1.png")
 
-    gamepad.press_n_times(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP, n=9, pause=0.5)
+    gamepad.press_n_times(gamepad.DPAD_UP, n=9, pause=0.5)
 
     if find_word(word="reflection", timeout=30, interval=1) is None:
         logger.info(
@@ -156,7 +146,7 @@ def run_benchmark():
         sys.exit(1)
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "graphics_2.png")
 
-    gamepad.press_n_times(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_B, n=2, pause=0.5)
+    gamepad.press_n_times(gamepad.B, n=2, pause=0.5)
     time.sleep(2)
 
     if find_word(word="benchmark", timeout=30, interval=1) is None:
@@ -164,7 +154,7 @@ def run_benchmark():
             "Did not find the option to start the benchmark. Did the game exit the settings menu correctly?"
         )
         sys.exit(1)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(2)
 
     if find_word(word="confirm", timeout=30, interval=1) is None:
@@ -172,7 +162,7 @@ def run_benchmark():
             "Did not find the confirmation to start the benchmark. Did the game select the start benchmark option correctly?"
         )
         sys.exit(1)
-    gamepad.press(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_A)
+    gamepad.press(gamepad.A)
     time.sleep(0.5)
 
     # log set up time
@@ -194,8 +184,6 @@ def run_benchmark():
 
     test_end_time = int(time.time()) - 1
     time.sleep(5)
-    if is_linux():
-        mangohud_log_toggle()
     capture_and_save_screenshot(ARTIFACTS_DIRECTORY / "results.png")
     copy_artifact(CONFIG_LOCATION / CONFIG_FILENAME, ARTIFACTS_DIRECTORY)
     time.sleep(0.5)
