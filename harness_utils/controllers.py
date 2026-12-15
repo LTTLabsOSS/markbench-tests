@@ -1,6 +1,11 @@
+import logging
 import time
 
-import vgamepad as vg
+try:
+    import vgamepad as vg
+except (ImportError, OSError):
+    logging.getLogger(__name__).exception("Failed to load vgamepad")
+    raise
 
 
 class LTTGamePad360(vg.VX360Gamepad):

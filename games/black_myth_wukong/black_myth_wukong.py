@@ -14,6 +14,7 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
+from harness_utils.controllers import LTTGamePad360, vg
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
 from harness_utils.paths import game_install_path, harness_directories
@@ -30,20 +31,10 @@ logger = logging.getLogger(__name__)
 SCRIPT_DIRECTORY, LOG_DIRECTORY, ARTIFACTS_DIRECTORY = harness_directories(__file__)
 PROCESS_NAME = "b1-Win64-Shipping.exe"
 STEAM_GAME_ID = 3132990
+CONFIG_LOCATION = (
+    game_install_path(STEAM_GAME_ID) / "b1" / "Saved" / "Config" / "Windows"
+)
 CONFIG_FILENAME = "GameUserSettings.ini"
-
-setup_logging(LOG_DIRECTORY)
-try:
-    import vgamepad as vg
-
-    from harness_utils.controllers import LTTGamePad360
-
-    CONFIG_LOCATION = (
-        game_install_path(STEAM_GAME_ID) / "b1" / "Saved" / "Config" / "Windows"
-    )
-except Exception:
-    logger.exception("Failed to initialize the Black Myth Wukong benchmark")
-    raise
 
 
 def read_current_resolution():
@@ -224,6 +215,7 @@ def main():
 
 if __name__ == "__main__":
     try:
+        setup_logging(LOG_DIRECTORY)
         main()
     except Exception:
         logger.error("Something went wrong running the benchmark!")

@@ -5,7 +5,6 @@ import sys
 import time
 from pathlib import Path
 
-import vgamepad as vg
 from rainbow_six_siege_utils import (
     find_latest_result_file,
     get_r6s_config_path,
@@ -20,7 +19,7 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
-from harness_utils.controllers import LTTGamePadDS4
+from harness_utils.controllers import LTTGamePadDS4, vg
 from harness_utils.input import press
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging

@@ -7,7 +7,6 @@ import time
 from pathlib import Path
 from subprocess import Popen
 
-import vgamepad as vg
 from rocket_league_utils import (
     copy_replay,
     find_epic_executable,
@@ -22,7 +21,7 @@ from harness_utils.artifacts import (
     copy_artifact,
     create_artifacts_manifest,
 )
-from harness_utils.controllers import LTTGamePadDS4
+from harness_utils.controllers import LTTGamePadDS4, vg
 from harness_utils.epic_games import find_eg_game_version
 from harness_utils.ocr_service import find_word
 from harness_utils.output_logging import setup_logging
