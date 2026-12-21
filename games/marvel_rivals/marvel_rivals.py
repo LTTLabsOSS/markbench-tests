@@ -57,13 +57,8 @@ def run_benchmark():
     time.sleep(5)
     start_game()
 
-    # Wait for the launcher, then click Launch.
+    # Wait for the game to launch
     time.sleep(80)
-    # result = find_word("launch", timeout=30, interval=1)
-    # if not result:
-    #     logger.info("Did not find the launch button. Did the launcher open?")
-    #     sys.exit(1)
-    # click(result["x"], result["y"])
 
     # launching into the game menu
     result = find_word("start", timeout=30, interval=1)
