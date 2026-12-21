@@ -54,6 +54,7 @@ def run_benchmark():
     """Run Marvel Rivals benchmark"""
     setup_start_time = int(time.time())
     copy_skip()
+    time.sleep(5)
     start_game()
 
     # Wait for the launcher, then click Launch.
