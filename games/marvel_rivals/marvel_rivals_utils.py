@@ -7,7 +7,7 @@ import shutil
 import sys
 from pathlib import Path
 
-PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent)
+PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.insert(1, PARENT_DIRECTORY)
 from harness_utils.paths import game_install_path
 
