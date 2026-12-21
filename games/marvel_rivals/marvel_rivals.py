@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-from marvel_rivals_utils import find_latest_benchmarkcsv, read_resolution
+from marvel_rivals_utils import copy_skip, find_latest_benchmarkcsv, read_resolution
 
 PARENT_DIRECTORY = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.insert(1, PARENT_DIRECTORY)
@@ -53,17 +53,16 @@ def start_game():
 def run_benchmark():
     """Run Marvel Rivals benchmark"""
     setup_start_time = int(time.time())
+    copy_skip()
     start_game()
 
     # Wait for the launcher, then click Launch.
-    time.sleep(20)
-    result = find_word("launch", timeout=30, interval=1)
-    if not result:
-        logger.info("Did not find the launch button. Did the launcher open?")
-        sys.exit(1)
-    click(result["x"], result["y"])
-
-    time.sleep(60)  # wait for game to load into main menu
+    time.sleep(80)
+    # result = find_word("launch", timeout=30, interval=1)
+    # if not result:
+    #     logger.info("Did not find the launch button. Did the launcher open?")
+    #     sys.exit(1)
+    # click(result["x"], result["y"])
 
     # launching into the game menu
     result = find_word("start", timeout=30, interval=1)
