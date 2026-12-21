@@ -74,6 +74,11 @@ def run_benchmark():
     click()
     time.sleep(20)
 
+    # checking if a login reward notification has come up
+    result = find_word("claim", timeout=15, interval=1)
+    if result:
+        press("escape")
+
     # checking if a marketing notification has come up
     result = find_word("view", timeout=15, interval=1)
     if result:
